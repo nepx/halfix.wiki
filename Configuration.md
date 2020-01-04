@@ -67,6 +67,14 @@ Enables/disables the floppy disk controller. If the floppy disk controller is di
 
 In some cases, the emulator may crash because a floppy disk controller command has not been implemented yet. You may want to disable this option unless you absolutely need to virutalize a floppy controller. 
 
+### `vbe`
+
+Enables/disables VBE emulation. Setting this option to zero disables the VBE I/O interface. 
+
+### `pcivga`
+
+Enables/disables PCI interface for VGA. This is incomplete, so it is disabled by default. 
+
 ## `ataX-{master|slave}`
 
 The emulator supports four disk drives -- primary master (`ata0-master`), primary slave (`ata0-slave`), secondary master (`ata1-master`), and secondary slave (`ata1-slave`). Each of them are their own section. Regardless of how many disks you insert, Halfix will always emulate two disk controllers (primary and secondary). I recommend mounting all your disks on the primary controller since operating system support for the secondary controller is flaky. 
