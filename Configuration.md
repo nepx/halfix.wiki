@@ -24,6 +24,10 @@ Comments begin with a `#` and go all the way until the end of the line. No other
 
 Section names are enclosed in brackets. They are case sensitive and must not contain any spaces. 
 
+Invalid keys and their values are silently ignored. 
+
+In the past, option order mattered. With the new INI parser (`src/ini.c`), it does not. Aside from the Default section, section order does not matter either. 
+
 All paths are interpreted relative to the current working directory. 
 
 # Sections
@@ -81,6 +85,16 @@ The emulator supports four disk drives -- primary master (`ata0-master`), primar
 
 Pay particularly close attention to this option while booting Windows NT! It is very specific about the arrangement of your disks. 
 
+A sample `ataX-{master|slave}` section goes as thus:
+
+```
+[ata0-slave]
+inserted=1
+file=xp.iso
+driver=sync
+type=cd
+```
+
 The following headings are options that can go with each disk drive:
 
 ### `type`
@@ -91,7 +105,20 @@ Either `hd`, `cd`, or `none`. This will determine the *drive type*. To be specif
 
 ### `inserted`
 
-An alias for `type=none`. 
+Controls whether the drive has media inserted or not. Set `inserted` to zero if you have a drive that should report itself as a disk/CD-ROM drive, but you don't have any media that you wish to insert. 
+
+This option is useful when booting Windows NT, which is really picky about what kind of disks it boots with. My installation of NT 4.0, for instance, is configured like this:
+
+```
+[ata0-master]
+inserted=1
+type=hd
+file=disks/nt-install
+
+[ata0-slave]
+inserted=0
+type=cd
+```
 
 ### `driver`
 
