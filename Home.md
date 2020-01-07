@@ -36,7 +36,7 @@ Linux:
 ./halfix
 ```
 
-See the [Configuration](https://github.com/nepx/halfix/wiki/Configuration) page for more details on how to set up your build system.
+See the [Configuration](https://github.com/nepx/halfix/wiki/Configuration) page for more details on how to set up the emulator. 
 
 ### Compatibility
 
