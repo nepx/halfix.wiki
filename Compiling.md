@@ -9,7 +9,7 @@ You will need the following installed:
 
 The project doesn't have a traditional Makefile. In its place, I created a messy script that cobbles together different compiler flags for different builds and lets you produce object files for multiple targets without having to clear the build directory. 
 
-Everything should be set up from the start. No build configuration needs to be done. Simply run `makefile.js`. 
+No build configuration needs to be done. Simply run `makefile.js`. 
 
 ## Examples
 
