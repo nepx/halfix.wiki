@@ -37,12 +37,12 @@ All paths are interpreted relative to the current working directory.
 This section contains generic options that don't have to do with one category or another. This section is implicitly defined at the start of the function. All `key=value` pairs in this section *must* come before the first explicitly named section. There is no `[default]` section header. 
 
 ### `bios`
-Path to BIOS image. I recommend the Bochs BIOS image in this repository. 
+Path to BIOS image. I recommend the Bochs BIOS image in this repository. You can also use SeaBIOS, although disk writes don't work perfectly yet. 
 
-*Note*: The image is slightly patched. The stock Bochs BIOS image does not handle asynchronous disk writes properly. 
+*Note*: The BIOS image is slightly patched. The stock Bochs BIOS image does not handle asynchronous disk writes properly. There's a patch for this somewhere in the repository. 
 
 ### `vgabios`
-Path to VGA BIOS image. I recommend the LGPL'ed VGA BIOS. 
+Path to VGA BIOS image. I recommend the LGPL'ed VGA BIOS. For SeaBIOS, you may want to use SeaVGABIOS. 
 
 ### `memory`
 Total system RAM available to the host OS. This amount *must* be smaller than 3.5 GB because of how memory mapped I/O is implemented. It must be greater than 1 MB. The default is 32 MB. 
@@ -77,7 +77,7 @@ Enables/disables VBE emulation. Setting this option to zero disables the VBE I/O
 
 ### `pcivga`
 
-Enables/disables PCI interface for VGA. This is incomplete, so it is disabled by default. 
+Enables/disables PCI interface for VGA. This is incomplete, so it is disabled by default. This option must be enabled for SeaBIOS to work. 
 
 ## `ataX-{master|slave}`
 
