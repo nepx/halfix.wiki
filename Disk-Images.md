@@ -18,6 +18,8 @@ driver=async # This is not needed, the driver type is async by default
 file=os2
 ```
 
+To use them on Emscripten, pass the appropriate query parameter. For example, to set the first hard disk drive to `os2`, pass `?hda=os2`. 
+
 ## Raw images (`sync` driver)
 
 Raw images are exactly what they sound like -- a large file containing the exact data that a physical hard drive or CD-ROM would contain. It's called a "sync" driver because accesses happen synchronously. Here's part of the configuration that I used to install Windows XP in Halfix: 
@@ -38,5 +40,14 @@ driver=sync
 file=xp.iso
 ```
 
-
 This is the only format where disks larger than 4 GB are supported at the moment. The largest disk that I've ever tried using in Halfix is 10 GB, for Windows 10. 
+
+Raw disk images are not supported by the Emscripten version. They will need to be chunked up. 
+
+### Modifying Disk Images
+
+Disk images are not modified by default. All writes are cached in memory and are discarded when you exit. This is a good option when you don't want your image to be corrupted by a sudden power-off or emulator bugs. In certain cases, like operating system installs, you definitely want your disk image to be writeable. Note that only raw disk images are writeable. 
+
+To enable write, set the `ALLOW_READWRITE` macro in [src/drive.c](https://github.com/nepx/halfix/blob/master/src/drive.c) to `1`. This will allow changes to *all* disk images to be written back to the disk. 
+
+TODO: make this a run-time optiom. 
