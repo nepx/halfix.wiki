@@ -42,7 +42,9 @@ file=xp.iso
 
 This is the only format where disks larger than 4 GB are supported at the moment. The largest disk that I've ever tried using in Halfix is 10 GB, for Windows 10. 
 
-Raw disk images are not supported by the Emscripten version. They will need to be chunked up. 
+Loading raw disk images via `XMLHttpRequest` is not supported by the Emscripten version. They will need to be chunked up. However, you can feed the emulator a raw disk image using a file upload. 
+
+**TODO: explain more about file uploads**
 
 ### Modifying Disk Images
 
