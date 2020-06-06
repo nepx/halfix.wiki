@@ -52,4 +52,31 @@ Disk images are not modified by default. All writes are cached in memory and are
 
 To enable write, set the `ALLOW_READWRITE` macro in [src/drive.c](https://github.com/nepx/halfix/blob/master/src/drive.c) to `1`. This will allow changes to *all* disk images to be written back to the disk. 
 
-TODO: make this a run-time optiom. 
+TODO: make this a run-time option. 
+
+## `inserted` vs `type`
+
+`type` determines the type of drive attached to the IDE controller, either hard drive, CD-ROM, or nothing. Even if no media is inserted into the drive, the controller is still going to send responses back to the guest as if an (empty) drive was attached to the controller. If `type` is set to `none`, then the IDE controller will act as if there is no drive attached -- and all other options will be ignored. 
+
+`inserted` simply determines whether the media is present or not. It does not determine whether the drive is attached to the controller or what kind of drive it is, only whether emulated media is present in the drive. Setting `inserted=0` is like ejecting a CD-ROM from a drive. 'inserted=1` is like inserting a CD-ROM into a drive. 
+
+For instance, my installation of Windows NT expects a hard drive attached to `ata0-master` and a CD-ROM drive on `ata0-slave` or else it BSODs. Thus, my configuration file looks like this:
+
+```
+[ata0-master]
+type=hd
+inserted=1
+file=disks/nt-chunks
+[ata0-slave]
+type=hd
+inserted=0
+# The following two lines are optional. You can leave them out if you want. 
+driver=sync
+file=disks/nt-install.iso
+[ata1-master]
+type=none
+[ata1-slave]
+type=none
+```
+
+This setup will simulate exactly two drives -- a hard drive and CD-ROM -- attached to `ata0-master` and `ata0-slave`. The CD-ROM drive is currently empty and has no media in it, but Windows NT can still detect that a CD-ROM drive is present. 
