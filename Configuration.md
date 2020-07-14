@@ -69,7 +69,9 @@ Enables/disables the Advanced Configuration and Power Interface.
 
 Enables/disables the floppy disk controller. If the floppy disk controller is disabled, the system will function as if a floppy disk *controller* is not attached to the computer. 
 
-In some cases, the emulator may crash because a floppy disk controller command has not been implemented yet. You may want to disable this option unless you absolutely need to virutalize a floppy controller. 
+In some cases, the emulator may crash because a floppy disk controller command has not been implemented yet. You may want to disable this option unless you absolutely need to virtualize a floppy controller. 
+
+This option overrides everything in the `fda` and `fdb` sections. 
 
 ### `vbe`
 
@@ -83,7 +85,7 @@ Enables/disables PCI interface for VGA. This is incomplete, so it is disabled by
 
 The emulator supports four disk drives -- primary master (`ata0-master`), primary slave (`ata0-slave`), secondary master (`ata1-master`), and secondary slave (`ata1-slave`). Each of them are their own section. Regardless of how many disks you insert, Halfix will always emulate two disk controllers (primary and secondary). I recommend mounting all your disks on the primary controller since operating system support for the secondary controller is flaky. 
 
-Pay particularly close attention to this option while booting Windows NT! It is very specific about the arrangement of your disks. 
+Pay particularly close attention to these settings while booting Windows NT! It is very specific about the configuration of your disks. 
 
 A sample `ataX-{master|slave}` section goes as thus:
 
@@ -124,7 +126,7 @@ type=cd
 
 There are two block device drivers: the "standard" driver (the one that uses all those chunked up files, and it 's the only option on Emscripten) and the "sync" driver (the one that works on raw hard disk images). 
 
-The default format is standard. We do not autodetect. 
+The default format is standard. ~~We do not autodetect.~~ [Now we do!!](https://github.com/nepx/halfix/commit/8ac6c8923ea0c5dc8144f9951589a8a8955873d8)
 
 ### `path` 
 
