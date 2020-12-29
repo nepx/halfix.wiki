@@ -18,7 +18,14 @@ driver=async # This is not needed, the driver type is async by default
 file=os2
 ```
 
-To use them on Emscripten, pass the appropriate query parameter. For example, to set the first hard disk drive to `os2`, pass `?hda=os2`. 
+To use them on Emscripten, pass the appropriate query parameter. For example, to set the first hard disk drive to `os2`, pass `?hda=os2`. There are four drives:
+
+ - `hda`: Primary ATA, master (`ata0-master`)
+ - `hdb`: Primary ATA, slave (`ata0-slave`)
+ - `hdc`: Secondary ATA, master (`ata1-master`)
+ - `hdd`: Secondary ATA, slave (`ata1-slave`)
+
+You can also change `hd` to `cd` (for instance, `cdc` for secondary ATA, master) to load a chunked CD-ROM image. 
 
 ## Raw images (`sync` driver)
 
@@ -31,6 +38,7 @@ inserted=1
 type=hd
 driver=sync # or driver=raw
 file=xp.img
+writeback=1
 
 # "xp.iso" is an iso file produced from a Windows XP installation CD-ROM
 [ata0-slave]
@@ -42,23 +50,23 @@ file=xp.iso
 
 This is the only format where disks larger than 4 GB are supported at the moment. The largest disk that I've ever tried using in Halfix is 10 GB, for Windows 10. 
 
-Loading raw disk images via `XMLHttpRequest` is not supported by the Emscripten version. They will need to be chunked up. However, you can feed the emulator a raw disk image using a file upload. 
-
-**TODO: explain more about file uploads**
+Loading raw disk images via `XMLHttpRequest` is not supported by the Emscripten version (not all HTTP servers support the `Range` header, which is needed for partial loads, and fewer support compression). They will need to be chunked up and passed through one of the `hda`/`hdb`/etc. options. You can, however, feed the emulator a raw disk image via a file upload. It's also possible to mix and match XHR and file upload: the boot disk can sit on a remote server and a CD-ROM full of games and apps loaded from your local system, for instance. 
 
 ### Modifying Disk Images
 
-Disk images are not modified by default. All writes are cached in memory and are discarded when you exit. This is a good option when you don't want your image to be corrupted by a sudden power-off or emulator bugs. In certain cases, like operating system installs, you definitely want your disk image to be writeable. Note that only raw disk images are writeable. 
+Disk images are not modified by default. All writes are cached in memory and are discarded when you exit. This is a good option when you don't want your image to be corrupted by a sudden power-off or emulator bugs. In certain cases, like operating system installs, you definitely want your disk image to be writable. Note that only raw disk images are writable. 
 
-To enable write, set the `ALLOW_READWRITE` macro in [src/drive.c](https://github.com/nepx/halfix/blob/master/src/drive.c) to `1`. This will allow changes to *all* disk images to be written back to the disk. 
+By default, writing back to disk is disabled to prevent the image from being corrupted. In many cases, you may want to avoid writing to the image so that you can pull the metaphorical plug on the computer at any time (i.e. exiting the page) and avoid corrupting the disk image. In some instances, however, you may indeed want to modify the image, like if you're installing an operating system. Use `writeback=1` to allow this. 
 
-TODO: make this a run-time option. 
+This option will have no effect on drives configured as CD-ROMs, since they're read-only by design. 
 
 ## `inserted` vs `type`
 
 `type` determines the type of drive attached to the IDE controller, either hard drive, CD-ROM, or nothing. Even if no media is inserted into the drive, the controller is still going to send responses back to the guest as if an (empty) drive was attached to the controller. If `type` is set to `none`, then the IDE controller will act as if there is no drive attached -- and all other options will be ignored. 
 
-`inserted` simply determines whether the media is present or not. It does not determine whether the drive is attached to the controller or what kind of drive it is, only whether emulated media is present in the drive. Setting `inserted=0` is like ejecting a CD-ROM from a drive. 'inserted=1` is like inserting a CD-ROM into a drive. 
+`inserted` simply determines whether the media is present or not. It does not determine whether the drive is attached to the controller or what kind of drive it is, only whether emulated media is present in the drive. `inserted=0` is like having an empty CD-ROM drive. 'inserted=1` is like inserting one into a drive. 
+
+On the browser version, set the value of the associated query parameter to `none` to simulate the behavior of `inserted=0`: i.e. `?cdb=none`.
 
 For instance, my installation of Windows NT expects a hard drive attached to `ata0-master` and a CD-ROM drive on `ata0-slave` or else it BSODs. Thus, my configuration file looks like this:
 
